@@ -16,11 +16,11 @@ RUN set -x \
 && echo deb https://repo.proxysql.com/ProxySQL/proxysql-${PROXYSQL_VERSION}.x/$(lsb_release -sc)/ ./ | tee /etc/apt/sources.list.d/proxysql.list \
 && wget -nv -O- https://nginx.org/keys/nginx_signing.key | gpg --dearmor -o /usr/share/keyrings/nginx-archive-keyring.gpg \
 && echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/debian $(lsb_release -sc) nginx" > /etc/apt/sources.list.d/nginx.list \
-&& printf '%s\n' 'Package: nginx' 'Pin: version 1.30.7-1~trixie' 'Pin-Priority: 1001' > /etc/apt/preferences.d/nginx \
+&& printf '%s\n' 'Package: nginx' 'Pin: version 1.30.9-1~trixie' 'Pin-Priority: 1001' > /etc/apt/preferences.d/nginx \
 && apt update \
 && apt install --no-install-recommends -y \
     haproxy \
-    nginx=1.30.7-1~trixie \
+    nginx=1.30.9-1~trixie \
     runit \
     tini \
     procps \
