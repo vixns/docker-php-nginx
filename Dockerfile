@@ -1,4 +1,4 @@
-FROM php:8.5.13-fpm-trixie
+FROM php:8.5.14-fpm-trixie
 
 COPY haproxy-run /etc/service/haproxy/run
 COPY proxysql-run /etc/service/proxysql/run
